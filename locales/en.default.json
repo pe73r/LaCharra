@@ -323,7 +323,13 @@
       "quantity_increments": "Increments of {{ increment }}",
       "quantity_minimum": "Minimum of {{ minimum }}",
       "quantity_maximum": "Maximum of {{ maximum }}",
-      "in_cart": "in cart"
+      "in_cart": "in cart",
+       "price": {
+        "from_price_html": "From {{ price }}",
+        "regular_price": "Regular price",
+        "sale_price": "Sale price",
+        "unit_price": "Unit price"
+      }
     }
   },
   "customer": {
@@ -435,6 +441,14 @@
       "password": "Password",
       "password_confirm": "Confirm password",
       "submit": "Reset password"
+    }
+  },
+   "general": {
+    "pagination": {
+      "label": "Pagination",
+      "page": "Page {{ number }}",
+      "next": "Next page",
+      "previous": "Previous page"
     }
   }
 }
