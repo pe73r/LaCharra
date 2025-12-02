@@ -1,0 +1,116 @@
+
+{% if shop.policies.size > 0 %}
+  <div
+    class="footer-utilities__policy-list footer-utilities__text  custom-typography"
+    style="{% render 'typography-style', preset: 'custom', settings: block.settings %}"
+    {{ block.shopify_attributes }}
+  >
+    <!-- <span class="policy-list-inline__label">
+      {{- 'content.terms_and_policies' | t -}}
+    </span>-->
+    <ul
+      class="
+        policy_list policy-list-inline list-unstyled
+        {% if block.settings.font_size != "" %}custom-font-size{% endif %}
+      "
+    >
+      {%- for policy in shop.policies -%}
+        {%- if policy != blank -%}
+          <li>
+            <a
+              href="{{ policy.url }}"
+              class="footer-utilities__text"
+            >
+              {{- policy.title | escape -}}
+            </a>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+{% endif %}
+
+{% stylesheet %}
+  .policy-list-inline {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .policy-list-inline__label {
+    font-weight: var(--font-weight-heading, 600);
+    text-transform: var(--text-transform, none);
+  }
+
+   @media screen and (max-width: 749px) {
+       .policy-list-inline {
+        justify-content: center;
+      }
+   }
+
+
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.policy_list",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:content.manage_policies"
+    },
+    {
+      "type": "select",
+      "id": "font_size",
+      "label": "t:settings.size",
+      "options": [
+        {
+          "value": "0.625rem",
+          "label": "10px"
+        },
+        {
+          "value": "0.75rem",
+          "label": "12px"
+        },
+        {
+          "value": "0.875rem",
+          "label": "14px"
+        },
+        {
+          "value": "1rem",
+          "label": "16px"
+        },
+        {
+          "value": "1.125rem",
+          "label": "18px"
+        }
+      ],
+      "default": "0.75rem"
+    },
+    {
+      "type": "select",
+      "id": "case",
+      "label": "t:settings.case",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:options.default"
+        },
+        {
+          "value": "uppercase",
+          "label": "t:options.uppercase"
+        }
+      ],
+      "default": "none"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.policy_list",
+      "category": "t:categories.footer"
+    }
+  ]
+}
+{% endschema %}
